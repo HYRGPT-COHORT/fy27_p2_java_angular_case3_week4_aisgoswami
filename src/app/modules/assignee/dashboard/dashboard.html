@@ -1,0 +1,47 @@
+<app-header></app-header>
+
+<div class="page-layout">
+  <app-sidebar [navItems]="navItems"></app-sidebar>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h2>My Assigned Issues</h2>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">{{ openCount }}</div><div class="stat-label">Open</div></div>
+      <div class="stat-card in-progress"><div class="stat-num">{{ inProgressCount }}</div><div class="stat-label">In Progress</div></div>
+      <div class="stat-card review"><div class="stat-num">{{ inReviewCount }}</div><div class="stat-label">In Review</div></div>
+      <div class="stat-card done"><div class="stat-num">{{ doneCount }}</div><div class="stat-label">Done</div></div>
+    </div>
+
+    <div class="issues-section">
+      <div class="search-bar">
+        <input [(ngModel)]="searchQuery" type="text" class="search-input"
+          placeholder="Search issues with summary or description" />
+      </div>
+      <div class="section-header">
+        <h3>Issues <span class="total-tag">{{ issues.length }} total</span></h3>
+        <select [(ngModel)]="filterStatus" class="filter-select">
+          <option [ngValue]="-1">All Status</option>
+          <option [ngValue]="0">Open</option>
+          <option [ngValue]="1">In Progress</option>
+          <option [ngValue]="2">In Review</option>
+          <option [ngValue]="3">Done</option>
+        </select>
+      </div>
+
+      @if (filteredIssues.length === 0) {
+        <div class="empty-state">No issues assigned to you.</div>
+      } @else {
+        <div class="issues-grid">
+          @for (issue of filteredIssues; track $index) {
+            <app-issue-card [issue]="issue" [detailRoute]="issueDetailRoute(issue.id)"></app-issue-card>
+          }
+        </div>
+      }
+    </div>
+  </main>
+</div>
+

@@ -1,0 +1,73 @@
+<app-header></app-header>
+
+<div class="page-layout">
+  <app-sidebar [navItems]="navItems"></app-sidebar>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h2>Issues</h2>
+      <a routerLink="/owner/create-issue" class="btn btn-primary">+ New Issue</a>
+    </div>
+
+    @if (loadingProjects) {
+      <div class="loading">Loading projects...</div>
+    } @else if (projects.length === 0) {
+      <div class="empty-state">
+        No projects found. <a routerLink="/owner/create-project">Create a project first.</a>
+      </div>
+    } @else {
+      <div class="project-tabs">
+        <button class="project-tab" [class.active]="showingAllProjects" (click)="selectAllProjects()">All Projects</button>
+        @for (p of projects; track $index) {
+          <button
+            class="project-tab"
+            [class.active]="!showingAllProjects && selectedProjectId === p.id"
+            (click)="selectProject(p.id)"
+          >{{ p.projectName }}</button>
+        }
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-num">{{ openCount }}</div><div class="stat-label">Open</div></div>
+        <div class="stat-card in-progress"><div class="stat-num">{{ inProgressCount }}</div><div class="stat-label">In Progress</div></div>
+        <div class="stat-card review"><div class="stat-num">{{ inReviewCount }}</div><div class="stat-label">In Review</div></div>
+        <div class="stat-card done"><div class="stat-num">{{ doneCount }}</div><div class="stat-label">Done</div></div>
+      </div>
+
+      <div class="issues-section">
+        <div class="search-bar">
+          <input [(ngModel)]="searchQuery" type="text" class="search-input"
+            placeholder="Search issues with summary or description" />
+        </div>
+        <div class="section-header">
+          <h3>{{ showingAllProjects ? 'All Projects' : selectedProject?.projectName }} <span class="total-tag">{{ issues.length }} total</span></h3>
+          <select [(ngModel)]="filterStatus" class="filter-select">
+            <option [ngValue]="-1">All Status</option>
+            <option [ngValue]="0">Open</option>
+            <option [ngValue]="1">In Progress</option>
+            <option [ngValue]="2">In Review</option>
+            <option [ngValue]="3">Done</option>
+          </select>
+        </div>
+
+        @if (loadingIssues) {
+          <div class="loading">Loading issues...</div>
+        } @else if (filteredIssues.length === 0) {
+          <div class="empty-state">No issues found for this project.</div>
+        } @else {
+          <div class="issues-grid">
+            @for (issue of filteredIssues; track $index) {
+              <div class="issue-wrapper">
+                <app-issue-card [issue]="issue" [detailRoute]="issueDetailRoute(issue.id)"></app-issue-card>
+                <div class="issue-actions">
+                  <a [routerLink]="issueDetailRoute(issue.id)" class="edit-issue-btn" title="Edit">✏️</a>
+                  <button class="delete-issue-btn" (click)="deleteIssue(issue.id)" title="Delete">🗑</button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </main>
+</div>

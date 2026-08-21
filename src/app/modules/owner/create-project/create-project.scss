@@ -1,0 +1,97 @@
+.page-layout {
+  display: flex;
+  min-height: calc(100vh - 60px);
+  background: #f5f7fb;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.form-container {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  height: fit-content;
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+
+  h2 { margin: 0; font-size: 1.3rem; color: #1a1a2e; }
+
+  .back-link {
+    font-size: 0.85rem;
+    color: #6b7280;
+    text-decoration: none;
+    &:hover { color: #0f3460; }
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1.1rem;
+
+  label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: #374151;
+    margin-bottom: 0.35rem;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 0.93rem;
+    box-sizing: border-box;
+    &:focus { outline: none; border-color: #0f3460; box-shadow: 0 0 0 2px rgba(15,52,96,0.15); }
+  }
+
+  .error { color: #dc2626; font-size: 0.78rem; margin-top: 0.25rem; }
+}
+
+.alert {
+  padding: 0.7rem 1rem;
+  border-radius: 7px;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+  &.alert-error { background: #fef2f2; color: #dc2626; }
+  &.alert-success { background: #f0fdf4; color: #15803d; }
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+
+  .btn {
+    padding: 0.55rem 1.4rem;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    text-align: center;
+
+    &.btn-primary { background: #0f3460; color: white; &:hover { background: #16213e; } &:disabled { background: #9ca3af; cursor: not-allowed; } }
+    &.btn-secondary { background: #f3f4f6; color: #374151; &:hover { background: #e5e7eb; } }
+  }
+}

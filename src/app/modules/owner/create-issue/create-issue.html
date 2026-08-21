@@ -1,0 +1,110 @@
+<app-header></app-header>
+
+<div class="page-layout">
+  <app-sidebar [navItems]="navItems"></app-sidebar>
+
+  <main class="main-content">
+    <div class="form-container">
+      <div class="form-header">
+        <h2>Create New Issue</h2>
+        <a routerLink="/owner/dashboard" class="back-link">← Back to Dashboard</a>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label>Summary *</label>
+          <input type="text" class="form-control" formControlName="summary" placeholder="Brief issue summary" />
+          <div class="error" *ngIf="form.get('summary')?.invalid && form.get('summary')?.touched">
+            <span *ngIf="form.get('summary')?.errors?.['required']">Required.</span>
+            <span *ngIf="form.get('summary')?.errors?.['minlength']">Min. 5 characters.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea class="form-control" formControlName="description" rows="3" placeholder="Detailed description"></textarea>
+          <div class="error" *ngIf="form.get('description')?.invalid && form.get('description')?.touched">Required.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Project *</label>
+            <select class="form-control" formControlName="projectId">
+              <option value="">Select project</option>
+              @for (p of projects; track p.id) {
+                <option [value]="p.id">{{ p.projectName }}</option>
+              }
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Assignee ID *</label>
+            <input type="number" class="form-control" formControlName="assigneeId"
+              placeholder="Enter assignee user ID" min="1" />
+            @if (validAssigneeIds.length > 0) {
+              <small class="hint">Valid assignee IDs: {{ validAssigneeIds.join(', ') }}</small>
+            }
+            <div class="error" *ngIf="form.get('assigneeId')?.invalid && form.get('assigneeId')?.touched">
+              Enter a valid assignee ID.
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Type</label>
+            <select class="form-control" formControlName="type">
+              <option [value]="0">Bug</option>
+              <option [value]="1">Feature</option>
+              <option [value]="2">Task</option>
+              <option [value]="3">Story</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Priority</label>
+            <select class="form-control" formControlName="priority">
+              <option [value]="0">Low</option>
+              <option [value]="1">Medium</option>
+              <option [value]="2">High</option>
+              <option [value]="3">Critical</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select class="form-control" formControlName="status">
+              <option [value]="0">Open</option>
+              <option [value]="1">In Progress</option>
+              <option [value]="2">In Review</option>
+              <option [value]="3">Done</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Story Points *</label>
+            <input type="number" class="form-control" formControlName="storyPoint" min="1" />
+          </div>
+          <div class="form-group">
+            <label>Sprint *</label>
+            <input type="number" class="form-control" formControlName="sprint" min="1" />
+          </div>
+          <div class="form-group">
+            <label>Tags</label>
+            <input type="text" class="form-control" formControlName="tags" placeholder="e.g. frontend, urgent" />
+          </div>
+        </div>
+
+        @if (errorMessage) { <div class="alert alert-error">{{ errorMessage }}</div> }
+        @if (successMessage) { <div class="alert alert-success">{{ successMessage }}</div> }
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="form.invalid || isLoading">
+            {{ isLoading ? 'Creating...' : 'Create Issue' }}
+          </button>
+          <a routerLink="/owner/dashboard" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+

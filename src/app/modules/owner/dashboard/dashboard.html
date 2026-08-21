@@ -1,0 +1,61 @@
+<app-header></app-header>
+
+<div class="page-layout">
+  <app-sidebar [navItems]="navItems"></app-sidebar>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h2>My Projects</h2>
+      <a routerLink="/owner/create-project" class="btn btn-primary">+ New Project</a>
+    </div>
+
+    @if (errorMessage) {
+      <div class="error-state">{{ errorMessage }}</div>
+    } @else if (projects.length === 0) {
+      <div class="empty-state">
+        <p>No projects to showcase.</p>
+        <a routerLink="/owner/create-project" class="btn btn-primary">Create your first project</a>
+      </div>
+    } @else {
+      <div class="projects-grid">
+        @for (p of projects; track $index) {
+          @if (editingProjectId === p.id) {
+            <div class="project-card editing">
+              <input [(ngModel)]="editData.projectName" class="form-control" placeholder="Project name" />
+              <div class="edit-dates">
+                <div>
+                  <label>Start</label>
+                  <input [(ngModel)]="editData.startDate" type="date" class="form-control" />
+                </div>
+                <div>
+                  <label>End</label>
+                  <input [(ngModel)]="editData.endDate" type="date" class="form-control" />
+                </div>
+              </div>
+              <div class="edit-actions">
+                <button class="btn btn-primary btn-sm" (click)="saveEdit(p)">Save</button>
+                <button class="btn btn-sm" (click)="cancelEdit()">Cancel</button>
+              </div>
+            </div>
+          } @else {
+            <div class="project-card">
+              <div class="project-card-header">
+                <h3>{{ p.projectName }}</h3>
+                <div class="card-btns">
+                  <button class="icon-btn" (click)="startEdit(p)" title="Edit">✏️</button>
+                  <button class="icon-btn" (click)="deleteProject(p.id)" title="Delete">🗑</button>
+                </div>
+              </div>
+              <div class="project-dates">
+                <span>Start: <strong>{{ p.startDate | date:'mediumDate' }}</strong></span>
+                <span>End: <strong>{{ p.endDate | date:'mediumDate' }}</strong></span>
+              </div>
+              <a routerLink="/owner/issues" class="view-issues-link">View Issues →</a>
+            </div>
+          }
+        }
+      </div>
+    }
+  </main>
+</div>
+

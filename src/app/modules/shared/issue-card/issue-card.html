@@ -1,0 +1,34 @@
+<div class="issue-card">
+  <div class="card-header">
+    <div class="badges">
+      <span class="type-badge">{{ getTypeLabel(issue.type) }}</span>
+      <span [class]="'prio-badge ' + getPriorityClass(issue.priority)">{{ getPriorityLabel(issue.priority) }}</span>
+    </div>
+    <span [class]="'status-chip ' + getStatusClass(issue.status)">{{ getStatusLabel(issue.status) }}</span>
+  </div>
+
+  <h3 class="card-title">
+    <a [routerLink]="detailRoute">{{ issue.summary }}</a>
+  </h3>
+
+  <p class="card-desc">{{ issue.description | slice:0:100 }}{{ issue.description?.length > 100 ? '...' : '' }}</p>
+
+  <div class="card-meta">
+    <span class="meta-item">&#127919; Sprint {{ issue.sprint }}</span>
+    <span class="meta-item">&#9917; {{ issue.storyPoint }} pts</span>
+    @if (issue.tags) {
+      <span class="meta-item tag">&#127991; {{ issue.tags }}</span>
+    }
+  </div>
+
+  @if (issue.assigneeName) {
+    <div class="assignee">
+      <img
+        [src]="issue.assigneeProfileImage || 'https://ui-avatars.com/api/?name=' + issue.assigneeName + '&size=28&background=0f3460&color=fff'"
+        [alt]="issue.assigneeName"
+        class="avatar"
+      />
+      <span>{{ issue.assigneeName }}</span>
+    </div>
+  }
+</div>

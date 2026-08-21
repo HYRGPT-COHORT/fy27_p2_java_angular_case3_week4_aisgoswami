@@ -1,0 +1,88 @@
+<app-header></app-header>
+
+<div class="page-layout">
+  <app-sidebar [navItems]="navItems"></app-sidebar>
+
+  <main class="main-content">
+    @if (loading) {
+      <div class="loading">Loading issue...</div>
+    } @else if (error) {
+      <div class="error-state">{{ error }}</div>
+    } @else if (issue) {
+      <div class="detail-header">
+        <a routerLink="/owner/dashboard" class="back-link">← Back to Dashboard</a>
+        <button class="btn btn-danger" (click)="deleteIssue()">Delete Issue</button>
+      </div>
+
+      @if (successMsg) {
+        <div class="alert alert-success">{{ successMsg }}</div>
+      }
+
+      <div class="detail-card">
+        <div class="card-top">
+          <h2>{{ issue.summary }}</h2>
+          <div class="badges">
+            <span class="badge type">{{ typeLabels[issue.type] }}</span>
+            <span class="badge priority">{{ priorityLabels[issue.priority] }}</span>
+          </div>
+        </div>
+
+        <p class="description">{{ issue.description }}</p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Status</span>
+            <div class="status-edit">
+              @if (!editingStatus) {
+                <span class="status-val">{{ statusLabels[issue.status] }}</span>
+                <button class="edit-btn" (click)="editingStatus = true">Edit</button>
+              } @else {
+                <select [(ngModel)]="newStatus" class="form-control-sm">
+                  <option [value]="0">Open</option>
+                  <option [value]="1">In Progress</option>
+                  <option [value]="2">In Review</option>
+                  <option [value]="3">Done</option>
+                </select>
+                <button class="save-btn" (click)="saveStatus()">Save</button>
+                <button class="cancel-btn" (click)="editingStatus = false">Cancel</button>
+              }
+            </div>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Project ID</span>
+            <span>{{ issue.projectId }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Sprint</span>
+            <span>{{ issue.sprint }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Story Points</span>
+            <span>{{ issue.storyPoint }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Tags</span>
+            <span>{{ issue.tags || '—' }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Created</span>
+            <span>{{ issue.createdDate | date }}</span>
+          </div>
+        </div>
+
+        <div class="assignee-section">
+          <span class="meta-label">Assigned To</span>
+          <div class="assignee">
+            <img
+              [src]="issue.assigneeProfileImage || 'https://ui-avatars.com/api/?name=' + issue.assigneeName + '&size=36&background=0f3460&color=fff'"
+              [alt]="issue.assigneeName"
+              class="avatar"
+            />
+            <span>{{ issue.assigneeName }}</span>
+          </div>
+        </div>
+      </div>
+    }
+  </main>
+</div>
+

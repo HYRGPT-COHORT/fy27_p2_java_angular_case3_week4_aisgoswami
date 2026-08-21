@@ -1,0 +1,107 @@
+.issue-card {
+  background: white;
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid #e5e7eb;
+  transition: box-shadow 0.2s, transform 0.2s;
+  cursor: default;
+
+  &:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+
+    .badges {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .type-badge {
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .prio-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      &.prio-low    { background: #d1fae5; color: #065f46; }
+      &.prio-medium { background: #fef3c7; color: #92400e; }
+      &.prio-high   { background: #fee2e2; color: #991b1b; }
+      &.prio-critical { background: #991b1b; color: white; }
+    }
+
+    .status-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      &.status-open     { background: #e0e7ff; color: #3730a3; }
+      &.status-progress { background: #fef3c7; color: #92400e; }
+      &.status-review   { background: #ede9fe; color: #5b21b6; }
+      &.status-done     { background: #d1fae5; color: #065f46; }
+    }
+  }
+
+  .card-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin: 0 0 0.4rem;
+
+    a {
+      color: #1a1a2e;
+      text-decoration: none;
+      &:hover { color: #0f3460; text-decoration: underline; }
+    }
+  }
+
+  .card-desc {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin: 0 0 0.7rem;
+    line-height: 1.4;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.7rem;
+
+    .meta-item {
+      font-size: 0.78rem;
+      color: #6b7280;
+      background: #f3f4f6;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+
+      &.tag { color: #7c3aed; background: #ede9fe; }
+    }
+  }
+
+  .assignee {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: #374151;
+
+    .avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  }
+}

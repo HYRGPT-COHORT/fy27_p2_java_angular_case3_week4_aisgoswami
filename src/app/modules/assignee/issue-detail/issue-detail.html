@@ -1,0 +1,69 @@
+<div class="detail-page">
+  <aside class="profile-panel">
+    <div class="profile-avatar">
+      <img [src]="profileImage || ('https://ui-avatars.com/api/?name=' + userName + '&size=80&background=4a4a6a&color=fff')" [alt]="userName" />
+    </div>
+    <h3 class="profile-name">{{ userName }}</h3>
+    <p class="profile-email">{{ userEmail }}</p>
+    <div class="issue-badge">
+      <span class="badge-num">{{ issueCount }}</span>
+      <span class="badge-label">Issues Assigned</span>
+    </div>
+    <button class="logout-btn" (click)="logout()">&#8594; Logout</button>
+  </aside>
+
+  <main class="detail-main">
+    @if (loading) {
+      <div class="loading">Loading issue...</div>
+    } @else if (error) {
+      <div class="error">{{ error }}</div>
+    } @else if (issue) {
+      <div class="breadcrumb">
+        <a routerLink="/assignee/dashboard">Issue Dashboard</a> / Issue Details
+      </div>
+
+      <h1 class="issue-title">{{ issue.summary }}</h1>
+
+      <div class="content-row">
+        <div class="desc-block">
+          <label class="desc-label">Description :</label>
+          <p>{{ issue.description }}</p>
+        </div>
+        <select [(ngModel)]="newStatus" class="status-select">
+          <option [ngValue]="0">OPEN</option>
+          <option [ngValue]="1">IN PROGRESS</option>
+          <option [ngValue]="2">IN REVIEW</option>
+          <option [ngValue]="3">DONE</option>
+        </select>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="details-section">
+        <h4>Details</h4>
+        <div class="details-grid">
+          <span>Type: <strong>{{ typeLabels[issue.type] }}</strong></span>
+          <span>Sprint: <strong>{{ issue.sprint }}</strong></span>
+          <div class="tags-row">
+            <span>Tags:</span>
+            @for (tag of tagList; track $index) {
+              <span class="tag-pill">{{ tag }}</span>
+            }
+            @if (!tagList.length) { <span>&#8212;</span> }
+          </div>
+          <span>Priority: <strong>{{ priorityLabels[issue.priority].toUpperCase() }}</strong></span>
+          <span>Story Points: <strong>{{ issue.storyPoint }}</strong></span>
+        </div>
+      </div>
+
+      @if (successMsg) {
+        <div class="success-msg">{{ successMsg }}</div>
+      }
+
+      <div class="save-row">
+        <button class="save-btn" (click)="saveStatus()">Save Updates</button>
+      </div>
+    }
+  </main>
+</div>
+
